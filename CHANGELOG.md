@@ -5,6 +5,16 @@ All notable changes to the Giorris Claude Skills marketplace will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.1] - 2026-12-28
+
+### Security
+
+#### figma-component-generator (v1.1.0 → v1.1.1)
+- Names read from source files, metadata, `figma-map.json`, the Figma URL and Figma itself are now treated as untrusted data. Earlier versions told Claude to place them inside `eval "..."` shell commands, so a crafted component or layer name could run a command on your computer ([#3](https://github.com/cris-achiardi/claude-skills/issues/3))
+- Scripts that contain such a name are written to a temporary file and run with `eval --file`
+- Component names and node IDs are checked against a fixed pattern; anything that does not match is skipped and listed in the report
+- Installed copies do not update by themselves: run `npx giorris-claude-skills@latest install figma-component-generator --force` in each project where the skill is installed. It replaces the skill's folder, so save any reference files you edited first
+
 ## [1.8.0] - 2026-04-26
 
 ### Changed

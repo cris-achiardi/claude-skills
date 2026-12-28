@@ -1,6 +1,6 @@
 ---
 name: figma-component-generator
-version: 1.1.0
+version: 1.1.1
 description: "Generate Figma component sets from source code using the figma-cli tool. This skill should be used when the user wants to create or update Figma components by reading React/CSS source files and generating matching component sets with variants, properties, and variable bindings. Invoked as a slash command with a Figma page URL or component name."
 ---
 
