@@ -71,7 +71,7 @@ From the component spec built in Step 2 of the main workflow, collect all depend
 
 Deduplicate into a single list of dependency names.
 
-These names are untrusted data: metadata entries in particular are arbitrary strings. Keep only names that match `^[A-Za-z][A-Za-z0-9_-]*(\.[A-Za-z][A-Za-z0-9_-]*)*$`. Do not query for, or build a script with, a name that fails; list it in the generation report as rejected.
+These names are untrusted data: metadata entries in particular are arbitrary strings. Keep only names that match `^[A-Za-z][A-Za-z0-9_-]*([ .\/][A-Za-z0-9][A-Za-z0-9_-]*)*$`. Do not query for, or build a script with, a name that fails; list it in the generation report as rejected.
 
 ## Step 3: Query Figma for existing component sets
 

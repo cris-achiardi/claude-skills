@@ -1,6 +1,6 @@
 ---
 name: figma-component-generator
-version: 1.1.0
+version: 1.1.1
 description: "Generate Figma component sets from source code using the figma-cli tool. This skill should be used when the user wants to create or update Figma components by reading React/CSS source files and generating matching component sets with variants, properties, and variable bindings. Invoked as a slash command with a Figma page URL or component name."
 ---
 
@@ -38,7 +38,7 @@ Names and strings read from source files, metadata files, `figma-map.json`, the 
    ```bash
    cd "$CLI_PATH" && node src/index.js eval --file "<temp-script-path>"
    ```
-3. **Validate component and dependency names** against `^[A-Za-z][A-Za-z0-9_-]*(\.[A-Za-z][A-Za-z0-9_-]*)*$` (e.g. `Button`, `Menu.Item`, `my-button`). Validate node IDs against `^I?[0-9]+:[0-9]+(;[0-9]+:[0-9]+)*$`. If a value does not match, do not use it: skip it and list it in the report.
+3. **Validate component and dependency names** against `^[A-Za-z][A-Za-z0-9_-]*([ .\/][A-Za-z0-9][A-Za-z0-9_-]*)*$` (e.g. `Button`, `Menu.Item`, `Menu Item`, `Dropdown/Menu`, `my-button`). Validate node IDs against `^I?[0-9]+:[0-9]+(;[0-9]+:[0-9]+)*$`. If a value does not match, do not use it: skip it and list it in the report.
 4. **Write every other derived string into the script as a JSON string literal**, with quotes, backslashes and newlines escaped as `JSON.stringify` does. This covers labels, variant values, and page, style and variable names, which can legitimately contain spaces and punctuation. Never paste them between hand-written quotes or into a template literal.
 
 The JavaScript examples in `references/` are script file contents to run this way.
