@@ -69,15 +69,25 @@ The figma-cli `slot convert` command works, but it cannot target nodes by ID ins
 3. **Select the frame** via eval: `figma.currentPage.selection = [frameNode]`
 4. **Run `slot convert`** without a node ID (operates on selection)
 
+Write the select script to a temp file:
+
+```javascript
+(async () => {
+  const node = await figma.getNodeByIdAsync("12:34"); // validated frame ID
+  if (node) figma.currentPage.selection = [node];
+  return 'Selected';
+})()
+```
+
+Then run it:
+
 ```bash
 # Chain select + convert in ONE bash call (selection does NOT persist across
 # separate CLI invocations — a second `node src/index.js ...` call loses it).
-node src/index.js eval "(async () => {
-  const node = await figma.getNodeByIdAsync('<frame-id>');
-  if (node) figma.currentPage.selection = [node];
-  return 'Selected';
-})()" && node src/index.js slot convert --name "SlotName"
+node src/index.js eval --file "<temp-script-path>" && node src/index.js slot convert --name "Slot"
 ```
+
+Keep `--name "Slot"` literal. Never put a name taken from source, metadata or Figma in the command; set the real name in the follow-up eval below.
 
 ## Important notes
 
@@ -85,10 +95,12 @@ node src/index.js eval "(async () => {
 - `slot convert <nodeId>` **fails for nodes inside component set variants** — returns "Cannot read properties of null"
 - The selection + headless `slot convert` approach is the only reliable method
 - **Selection does NOT persist between separate CLI invocations.** Chain the select eval and `slot convert` with `&&` in a single bash command. Running them as two separate tool calls will produce "✗ No frame selected".
-- **The `--name` flag may be ignored** — the converted slot is often named `Slot` regardless of what you pass. Rename in a follow-up eval:
+- **The `--name` flag may be ignored** — the converted slot is often named `Slot` regardless of what you pass. Rename in a follow-up `eval --file` script:
   ```javascript
-  const slot = await figma.getNodeByIdAsync('<new-slot-id>');
-  slot.name = 'Items';
+  (async () => {
+    const slot = await figma.getNodeByIdAsync("12:56"); // validated slot ID
+    slot.name = "Items"; // JSON string literal
+  })()
   ```
 - **The slot ID changes on conversion.** The original frame ID is no longer valid; the CLI prints the new slot ID (`Slot ID: <id>`) in stdout — capture it from there, or query the component's children after conversion to find the new SLOT node.
 - After conversion, the node type changes from `FRAME` to `SLOT`
@@ -117,9 +129,8 @@ for (const variant of variants) {
 
 Then in sequential bash calls:
 ```bash
-# For each slot frame ID returned:
-node src/index.js eval "(async () => { ... select frame ... })()"
-node src/index.js slot convert --name "Items"
+# For each slot frame ID returned, write its select script to a temp file, then:
+node src/index.js eval --file "<temp-script-path>" && node src/index.js slot convert --name "Slot"
 ```
 
 ## Verification
