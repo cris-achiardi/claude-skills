@@ -91,7 +91,7 @@ After generating a new component, manually add or update its `componentSetId` in
 
 During Step 3 (dependency resolution), when the skill needs to find a component set:
 
-1. **Check the map first**: Look up the dependency name in `components`. If `componentSetId` is non-null, use `figma.getNodeByIdAsync(id)` for a direct lookup.
+1. **Check the map first**: Look up the dependency name in `components`. If `componentSetId` is non-null, check it against the node ID pattern in `SKILL.md` ("Untrusted names and values"), then use `figma.getNodeByIdAsync(id)` for a direct lookup.
 2. **Validate the file key**: Compare the URL's file key against `figmaFileKey`. If they don't match, skip the map (IDs are file-specific).
 3. **Fall back to findAll**: If the component isn't in the map or has `null` componentSetId, fall back to `figma.root.findAll()`.
 

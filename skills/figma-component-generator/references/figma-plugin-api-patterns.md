@@ -2,10 +2,12 @@
 
 ## Execution Environment
 
-All Figma operations run via the figma-cli `eval` command:
+All Figma operations run via the figma-cli `eval` command. Write the JavaScript to a temp file with the file-writing tool, then run:
 ```bash
-cd <figma-cli-repo-path> && node src/index.js eval "<javascript-code>"
+cd "<figma-cli-repo-path>" && node src/index.js eval --file "<temp-script-path>"
 ```
+
+Do not pass the script as a shell argument: the shell expands `$(...)`, backticks and `$VAR` inside double quotes. Names from source, metadata and Figma are untrusted data; validate or JSON-escape them as described in "Untrusted names and values" in `SKILL.md`.
 
 The code executes inside Figma's Plugin API context. The `figma` global is available.
 

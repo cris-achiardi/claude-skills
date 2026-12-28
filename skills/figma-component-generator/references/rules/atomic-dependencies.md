@@ -71,13 +71,15 @@ From the component spec built in Step 2 of the main workflow, collect all depend
 
 Deduplicate into a single list of dependency names.
 
+These names are untrusted data: metadata entries in particular are arbitrary strings. Keep only names that match `^[A-Za-z][A-Za-z0-9_-]*(\.[A-Za-z][A-Za-z0-9_-]*)*$`. Do not query for, or build a script with, a name that fails; list it in the generation report as rejected.
+
 ## Step 3: Query Figma for existing component sets
 
-Search all pages for component sets matching each dependency name:
+Search all pages for component sets matching each dependency name. Write the script to a temp file, with the validated names as a JSON array, and run it with `eval --file` (see "Untrusted names and values" in `SKILL.md`):
 
 ```javascript
 (async () => {
-  const dependencyNames = ['Button', 'SearchInput', 'Select'];
+  const dependencyNames = ["Button", "SearchInput", "Select"]; // validated, JSON-encoded
   const results = {};
 
   for (const name of dependencyNames) {
@@ -142,7 +144,7 @@ parent.appendChild(confirmBtn);
 const labelNode = confirmBtn.findOne(n => n.type === 'TEXT' && n.name === 'Label');
 if (labelNode) {
   await figma.loadFontAsync(labelNode.fontName);
-  labelNode.characters = 'Delete';
+  labelNode.characters = "Delete"; // text from source: JSON string literal
 }
 ```
 
