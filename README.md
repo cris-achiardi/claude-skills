@@ -16,10 +16,13 @@ Ready-to-use Claude skills for design workflows and spark creativity with AI.
 npx giorris-claude-skills@latest install figma-component-generator --force
 ```
 
+- **Installed for all your projects?** Check `~/.claude/skills/figma-component-generator/` too. Claude uses that copy instead of the one in your project, so an old copy there keeps the problem. To update it, run the same command from your home folder, or delete the copy.
+- **Installed with `/plugin`?** The command above doesn't change that copy. Update the plugin from the `/plugin` menu.
+
 > Updating replaces the skill's whole folder in `.claude/skills/`. If you edited files there, such as `references/figma-typography.md` or `references/figma-icon-library.md`, save a copy first and put your values back afterwards.
 
 - **What was wrong:** a component or layer name written to look like a command could run on your computer while the skill was generating a component. This mattered most with source code or Figma files from people you don't know.
-- **What changed:** names are now checked first and never placed in a shell command. A name that doesn't fit the expected pattern is skipped and listed in the report.
+- **What changed:** the skill now tells Claude never to put these names in a shell command. Component names that don't fit the expected pattern are skipped and listed in the report; other text is escaped.
 
 See the [changelog](https://github.com/cris-achiardi/claude-skills/blob/main/CHANGELOG.md) for earlier releases.
 
